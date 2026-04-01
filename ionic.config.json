@@ -1,0 +1,7 @@
+{
+  "name": "PMDM04_TaEv",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

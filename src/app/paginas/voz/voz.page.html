@@ -1,0 +1,41 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="\" mode="ios" text="Atrás"></ion-back-button>
+    </ion-buttons>
+    <ion-title>voz</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <div class="control-buttons">
+    <ion-button expand="full" color="primary" (click)="startRecognition()" *ngIf="!recording">
+      <ion-icon slot="start" name="mic-outline"></ion-icon>
+      Iniciar Reconocimiento de Voz
+    </ion-button>
+    <ion-button expand="full" color="danger" (click)="stopRecognition()" *ngIf="recording">
+      <ion-icon slot="start" name="mic-outline"></ion-icon>
+      Parar Reconocimiento de Voz
+    </ion-button>
+  </div>
+
+  <!-- Mostrar la foto capturada -->
+  <div *ngIf="photoService.fotoCapturada" class="photo-container">
+    <div class="photo-wrapper">
+      <img [src]="photoService.fotoCapturada.webPath" alt="Foto capturada" />
+      <ion-button expand="full" color="primary" (click) = "photoService.savePicture(photoService.fotoCapturada)">Guardar foto</ion-button>
+    </div>
+  </div>
+  
+  <!-- Mostrar si se ha guardado -->
+  <div *ngIf="photoService.archivoGuardado" class="save-info">
+    <ion-card>
+      <ion-card-content>
+        <p style="font-weight: bold;">{{ photoService.mensaje }}</p>
+        <p>{{photoService.archivoGuardado.filepath}}</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
+
